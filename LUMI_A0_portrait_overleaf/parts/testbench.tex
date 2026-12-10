@@ -1,0 +1,40 @@
+\input{partpre}
+\begin{document}
+\setlength{\hsize}{408.88452pt}\setlength{\linewidth}{408.88452pt}\setlength{\textwidth}{408.88452pt}%
+\begin{tikzpicture}[font=\sffamily,
+  mod/.style={draw=#1,fill=white,line width=1.2pt,rounded corners=4pt,minimum width=2.3cm,minimum height=0.95cm,font=\sffamily\bfseries\footnotesize},
+  wire/.style={line width=1.6pt,rounded corners=3pt}]
+% laptop
+\fill[navy!85,rounded corners=4pt] (0,0.6) rectangle (3.6,3.0);
+\fill[term] (0.15,0.75) rectangle (3.45,2.85);
+\node[anchor=north west,align=left,font=\ttfamily\scriptsize,text=green!70!white] at (0.22,2.8) {\$ run\_tests\\> voice commands\\> reminders\\> sensor alerts\\> offline mode};
+\fill[muted!60,rounded corners=2pt] (-0.3,0.35) rectangle (3.9,0.62);
+\node[font=\sffamily\footnotesize\color{navy}] at (1.8,0.0) {Test scripts \& logging};
+% usb cable
+\draw[wire,muted] (3.9,1.6) -- (5.0,1.6);
+% arduino board
+\fill[blue!80!green,rounded corners=6pt] (5.0,0.3) rectangle (9.6,3.0);
+\foreach \x in {5.3,5.55,...,9.3} {\fill[black!80] (\x,2.72) rectangle ++(0.14,0.16); \fill[black!80] (\x,0.42) rectangle ++(0.14,0.16);}
+\fill[black!75] (6.7,1.2) rectangle (7.9,1.9);
+\fill[gray!60] (4.85,1.35) rectangle (5.35,1.85);
+\node[white,font=\sffamily\bfseries\small] at (7.3,2.3) {ARDUINO MEGA 2560};
+\node[white,font=\sffamily\scriptsize] at (7.3,0.85) {embedded safety logic};
+% sensors (left column) and actuators (right column)
+\node[mod=green] (d) at (12.0,3.3) {DHT22};
+\node[mod=green] (p) at (12.0,2.05) {PIR};
+\node[mod=orange] (g) at (12.0,0.8) {MQ-2 gas};
+\node[mod=orange] (f) at (12.0,-0.45) {Flame};
+\node[mod=blue,minimum width=2.9cm] (l) at (15.3,3.3) {LCD: REMINDER 08:00};
+\node[mod=blue,minimum width=2.9cm] (b) at (15.3,2.05) {Buzzer + LEDs};
+\node[mod=blue,minimum width=2.9cm] (r) at (15.3,0.8) {Relay: fan};
+\node[mod=blue,minimum width=2.9cm] (s) at (15.3,-0.45) {Servo: door lock};
+\draw[wire,green] (9.6,2.6) -| (10.4,3.3) -- (d.west);
+\draw[wire,green!70!black] (9.6,2.2) -| (10.6,2.05) -- (p.west);
+\draw[wire,orange] (9.6,1.4) -| (10.4,0.8) -- (g.west);
+\draw[wire,orange!70!black] (9.6,0.7) -| (10.6,-0.45) -- (f.west);
+\draw[wire,blue] (9.2,3.0) |- (13.65,4.25) -- (13.65,-0.45);
+\foreach \n in {l,b,r,s} {\draw[wire,blue] (13.65,0|-\n.west) -- (\n.west); \fill[blue] (13.65,0|-\n.west) circle (0.09);}
+\node[font=\sffamily\scriptsize\color{bluedk},anchor=south] at (11.4,4.25) {actuators};
+\node[font=\sffamily\scriptsize\color{greendk},anchor=south] at (12.0,3.8) {};
+\end{tikzpicture}
+\end{document}

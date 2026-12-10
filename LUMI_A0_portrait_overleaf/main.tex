@@ -1,0 +1,660 @@
+% =====================================================================
+%  LUMI: A0 PORTRAIT academic poster (841 x 1189 mm)
+%  Global Learning Showcase 2026 · Dong-Eui University
+% ---------------------------------------------------------------------
+%  OVERLEAF: New Project > Upload Project > choose this .zip.
+%  Compiler: pdfLaTeX (default). Overleaf recompiles automatically; if boxes
+%  look uneven after an edit, click Recompile once more (heights are stored).
+%
+%  All images are included in the figures/ folder:
+%     logo.png, lumi_robot.jpg, lonely_elder_wide.jpg, medication_wide.jpg,
+%     family_care.jpg, smart_home_circuit.jpg
+%
+%  EDIT YOUR DETAILS in the "PERSONAL DETAILS" block below.
+% =====================================================================
+\documentclass{article}
+\usepackage[paperwidth=841mm,paperheight=1189mm,margin=19mm,top=16mm,bottom=14mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[scaled=0.95]{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage{anyfontsize}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,calc,shadows,fadings}
+\usepackage{eso-pic}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage[most]{tcolorbox}
+\usepackage{enumitem}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{amssymb}
+\usepackage{sansmath}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\hyphenpenalty=10000
+\exhyphenpenalty=10000
+\makeatletter\g@addto@macro\@parboxrestore{\raggedright}\makeatother
+\graphicspath{{figures/}{./}{Figures/}}
+% \ifimage{file}{found}{missing}: looks in figures/, the main folder and Figures/
+\newcommand{\ifimage}[3]{\IfFileExists{figures/#1}{#2}{\IfFileExists{#1}{#2}{\IfFileExists{Figures/#1}{#2}{#3}}}}
+
+% ---------- PERSONAL DETAILS ----------
+\newcommand{\students}{Hosen Md Anwar \& Islam Taohidul}
+
+\newcommand{\course}{Machine Learning and Embedded Systems}
+
+% ---------- ICONS: Font Awesome 5 on Overleaf, simple fallback elsewhere ----------
+\newcommand{\icoFA}[2]{\ifdefined#1#1\else\icoFB{}{#2}\fi}
+\newcommand{\icoFB}[2]{\tikz[baseline=-0.6ex]\node[circle,draw,line width=1pt,inner sep=1pt,font=\bfseries\scriptsize]{#2};}
+\IfFileExists{fontawesome5.sty}{\usepackage{fontawesome5}\let\ico\icoFA}{\let\ico\icoFB}
+% \ico{\faFire}{F} -> uses \faFire when available, else a circled letter
+
+% ---------- COLOURS ----------
+\definecolor{navy}{HTML}{0B1F3A}
+\definecolor{blue}{HTML}{0B6FA4}
+\definecolor{bluedk}{HTML}{0B5E8E}
+\definecolor{cyan}{HTML}{5EC8F2}
+\definecolor{tintblue}{HTML}{E8F4FB}
+\definecolor{tintgrey}{HTML}{F1F6FA}
+\definecolor{bg}{HTML}{F4F7FB}
+\definecolor{line}{HTML}{DCE4EE}
+\definecolor{ink}{HTML}{1F2A3A}
+\definecolor{muted}{HTML}{4A5B70}
+\definecolor{orange}{HTML}{C2410C}
+\definecolor{orangelt}{HTML}{F39A3D}
+\definecolor{orangedk}{HTML}{9A3412}
+\definecolor{tintorange}{HTML}{FFF3E6}
+\definecolor{green}{HTML}{1F8A5B}
+\definecolor{greendk}{HTML}{14532D}
+\definecolor{tintgreen}{HTML}{ECF8F1}
+\definecolor{term}{HTML}{111827}
+\pagecolor{bg}
+\color{ink}
+
+% ---------- TYPE ----------
+\newcommand{\body}{\fontsize{14.5}{20.5}\selectfont}
+\renewcommand{\small}{\fontsize{12.5}{17}\selectfont}
+\renewcommand{\tiny}{\fontsize{11}{14}\selectfont}
+\newcommand{\sechead}{\fontsize{24}{28}\selectfont\bfseries}
+\newcommand{\lbl}[2][bluedk]{{\fontsize{13}{16.5}\selectfont\bfseries\color{#1}\MakeUppercase{#2}}\par\vspace{4pt}}
+\newcommand{\lead}[1]{{\fontsize{17}{22}\selectfont\bfseries\color{navy}#1}\par\vspace{5pt}}
+\setlist{nosep,leftmargin=1.2em,itemsep=3pt}
+
+% ---------- BOXES ----------
+% \begin{psec}[options]{NN}{Title} ... \end{psec}
+\newtcolorbox{psec}[3][]{enhanced, colback=white, opacityback=0.78, frame hidden, borderline={2.2pt}{0pt}{white}, arc=18pt, drop fuzzy shadow=navy!22,
+  left=14pt, right=14pt, top=10pt, bottom=10pt,
+  before upper={\body\raggedright{\sechead\textcolor{blue}{#2}\hspace{10pt}\textcolor{navy}{#3}}\par\vspace{8pt}},
+  #1}
+% Section box with a fixed height whose content can use \vfill (last box of a column)
+\newtcolorbox{psecF}[4][]{enhanced, colback=white, opacityback=0.78, frame hidden, borderline={2.2pt}{0pt}{white}, arc=18pt, drop fuzzy shadow=navy!22,
+  left=14pt, right=14pt, top=10pt, bottom=10pt, height=#2,
+  before upper={\vbox to \tcbtextheight\bgroup\boxmaxdepth=0pt\body\raggedright{\sechead\textcolor{blue}{#3}\hspace{10pt}\textcolor{navy}{#4}}\par\vspace{8pt}},
+  after upper={\egroup}, #1}
+\newtcolorbox{psecFnavy}[4][]{enhanced, interior style={top color=navy!88!blue, bottom color=navy}, colframe=cyan!55!white, boxrule=1.4pt, arc=18pt, drop fuzzy shadow=navy!45,
+  left=14pt, right=14pt, top=10pt, bottom=10pt, height=#2,
+  before upper={\vbox to \tcbtextheight\bgroup\boxmaxdepth=0pt\body\raggedright\color{white}{\sechead\textcolor{cyan}{#3}\hspace{10pt}\textcolor{white}{#4}}\par\vspace{8pt}},
+  after upper={\egroup}, #1}
+\newtcolorbox{tint}[1][]{enhanced, colback=tintblue, colframe=tintblue, arc=12pt,
+  left=12pt,right=12pt,top=8pt,bottom=8pt, before upper=\raggedright, #1}
+\newcommand{\placeholder}[3]{%
+  \tikz{\node[draw=muted!60,dashed,line width=2pt,rounded corners=12pt,fill=tintgrey,
+  minimum width=#1,minimum height=#2,align=center,text width=#1-20pt,font=\small\color{muted}]{#3};}}
+% \figslot{file}{width}{height}{placeholder text}
+\newcommand{\figslot}[4]{\ifimage{#1}{\includegraphics[width=#2,height=#3,keepaspectratio]{#1}}{\placeholder{#2}{#3}{Missing image: \detokenize{#1}}}}
+% \photo{file}{box width}{box height}{includegraphics options}: rounded, centre-cropped photo
+\newcommand{\photo}[4]{\ifimage{#1}{\begin{tikzpicture}\begin{scope}
+  \clip[rounded corners=10pt] (0,0) rectangle (#2,#3);
+  \node[anchor=center,inner sep=0pt] at ($(0,0)!0.5!(#2,#3)$) {\includegraphics[#4]{#1}};
+  \end{scope}\end{tikzpicture}}{\placeholder{#2}{#3}{Missing image: \detokenize{#1}}}}
+\newcommand{\illus}[1][ILLUSTRATIVE SYNTHETIC DATA, NOT MEASURED]{%
+  \tikz[baseline=(b.base)]\node[fill=tintorange,draw=orange,line width=1.5pt,rounded corners=10pt,
+  inner xsep=10pt,inner ysep=5pt,font=\fontsize{13}{15}\selectfont\bfseries\color{orangedk}](b){#1};}
+\newcommand{\chip}[2][blue]{\tikz[baseline=(c.base)]\node[draw=#1,line width=1.5pt,rounded corners=11pt,
+  inner xsep=10pt,inner ysep=5pt,font=\small](c){#2};}
+% big number tile: {number}{label}{colour}
+\newcommand{\kpi}[3]{\begin{tcolorbox}[enhanced,colback=navy,colframe=navy,arc=12pt,left=10pt,right=8pt,top=8pt,bottom=8pt,equal height group=kpi]
+  {\fontsize{38}{40}\selectfont\bfseries\color{#3}#1}\par\vspace{4pt}{\fontsize{13}{17}\selectfont\color{white}#2}\end{tcolorbox}}
+
+% ---------- CHART STYLE ----------
+\pgfplotsset{lumi/.style={
+  width=\linewidth, height=6.2cm, axis lines*=left, ymajorgrids, grid style={line width=0.8pt,draw=line},
+  axis line style={draw=muted,line width=1.2pt}, tick style={draw=none},
+  tick label style={font=\sansmath\tiny\color{muted}}, label style={font=\tiny},
+  nodes near coords style={font=\sansmath\fontsize{13}{15}\selectfont\bfseries\color{ink}},
+  enlarge x limits=0.18}}
+
+% ---------- LUMI ROBOT (original vector drawing) ----------
+\newcommand{\lumirobot}[1]{%
+\begin{tikzpicture}[scale=#1]
+  \fill[cyan!35] (0,-3.9) ellipse (2.6cm and 0.28cm);
+  \fill[navy,rounded corners=0.5cm] (-1.7,-3.8) rectangle (1.7,-2.6);
+  \fill[navy!80,rounded corners=0.15cm] (-0.42,-2.75) rectangle (0.42,-1.9);
+  \filldraw[fill=white,draw=navy,line width=4pt] (0,0.6) circle (2.6cm);
+  \fill[navy] (0,0.6) circle (2.05cm);
+  \draw[cyan,line width=2.5pt,dash pattern=on 6pt off 5pt] (0,0.6) circle (2.3cm);
+  \fill[cyan] (-0.8,0.8) ellipse (0.34cm and 0.46cm);
+  \fill[cyan] (0.8,0.8) ellipse (0.34cm and 0.46cm);
+  \draw[orangelt,line width=5pt,line cap=round] (-0.72,-0.2) .. controls (-0.3,-0.65) and (0.3,-0.65) .. (0.72,-0.2);
+  \fill[cyan] (-0.9,-3.2) circle (0.15cm); \fill[orangelt] (0,-3.2) circle (0.15cm); \fill[cyan] (0.9,-3.2) circle (0.15cm);
+\end{tikzpicture}}
+
+
+% ---------- STYLE: dark panels with rim lighting ----------
+\tcbset{darkcard/.style={enhanced, interior style={top color=navy!80!blue, bottom color=navy}, colframe=cyan!55!white, boxrule=1.2pt, drop shadow={navy!20}}}
+% ---------- FAST COMPILE (fits Overleaf's free 10-second limit) ----------
+% The heights of equal-height boxes are stored here, so only ONE compile pass
+% is needed. If you change text and boxes in one row no longer line up,
+% delete the \nofiles line, recompile twice, then copy the new values
+% from main.aux back into this block.
+\nofiles
+\csgdef{tcb@ehg@height@REG@1}{116.78934pt}
+\csgdef{tcb@ehg@height@REG@2}{157.53618pt}
+\csgdef{tcb@ehg@height@r1}{538.97592pt}
+\csgdef{tcb@ehg@height@REG@3}{30.61575pt}
+\csgdef{tcb@ehg@height@REG@4}{107.36746pt}
+\csgdef{tcb@ehg@height@REG@5}{81.66869pt}
+\csgdef{tcb@ehg@height@subs}{30.48117pt}
+\csgdef{tcb@ehg@height@REG@6}{175.19875pt}
+% ---------- BACKGROUND: soft colour glows (pre-rendered, source: parts/background.tex) ----------
+\AddToShipoutPictureBG{\put(0,0){\includegraphics[width=\paperwidth,height=\paperheight]{parts/background.pdf}}}
+\begin{document}
+% =====================================================================
+%  PAGE STRUCTURE
+%  1. Header                         (full width)
+%  2. Story bands  01|02, 03 day, 04 (full width, equal-height rows)
+%  3. Three columns A | B | C        (bottoms aligned automatically)
+%  4. Footer                         (full width)
+%  Column height is computed automatically from what is above/below it.
+% =====================================================================
+\newlength{\rowgap}\setlength{\rowgap}{4mm}
+\newsavebox{\topbox}\newsavebox{\footbox}\newsavebox{\colpartA}\newsavebox{\colpartB}\newsavebox{\colpartC}\newlength{\colH}
+
+% ---------------------------------------------------------------------
+\sbox{\topbox}{\begin{minipage}{\linewidth}
+% ============================== HEADER ===============================
+\begin{tcolorbox}[enhanced,interior style={left color=navy, right color=navy!72!blue},colframe=cyan!60!white,boxrule=1.6pt,arc=22pt,left=28pt,right=28pt,top=16pt,bottom=14pt,drop shadow={navy!45}]
+\begin{minipage}[c]{0.1\linewidth}\centering
+\begin{tikzpicture}
+  \fill[white] (0,0) circle (2.9cm);
+  \draw[cyan,line width=6pt] (0,0) circle (2.4cm);
+  \fill[navy] (-1.0,0.35) circle (0.5cm); \fill[navy] (1.0,0.35) circle (0.5cm);
+  \draw[orangelt,line width=7pt,line cap=round] (-1.0,-0.9) .. controls (-0.4,-1.5) and (0.4,-1.5) .. (1.0,-0.9);
+\end{tikzpicture}
+\end{minipage}\hspace{1.2cm}%
+\begin{minipage}[c]{0.7\linewidth}
+{\fontsize{76}{74}\selectfont\bfseries\color{white}LUMI}\par\vspace{4pt}
+{\fontsize{27}{32}\selectfont\bfseries\color{white}A Privacy-First AI Companion and Smart-Home System for Elderly Independent Living}\par\vspace{10pt}
+{\fontsize{21.5}{27}\selectfont\color{cyan}Integrating Machine Learning and Arduino-Based Embedded Systems \textperiodcentered\ \textcolor{orangelt}{\itshape Your Intelligent Companion at Home.}}\par\vspace{8pt}
+{\fontsize{16.5}{21.5}\selectfont\color{white!80!navy}\students\ \textperiodcentered\ Department of Intelligent Computing \textperiodcentered\ Dong-Eui University \textperiodcentered\ \course}
+\end{minipage}\hfill%
+\begin{minipage}[c]{0.15\linewidth}\raggedleft
+\begin{tcolorbox}[enhanced,colback=white,colframe=cyan!40!white,boxrule=1.2pt,arc=16pt,left=10pt,right=10pt,top=8pt,bottom=8pt,halign=center,drop shadow={black!50}]
+\figslot{logo.png}{\linewidth}{4.6cm}{}
+\end{tcolorbox}
+\end{minipage}
+\par\vspace{8pt}
+\begin{tcolorbox}[enhanced,colback=white,opacityback=0.08,frame hidden,borderline={1pt}{0pt}{cyan!55!white},arc=12pt,left=14pt,right=14pt,top=4pt,bottom=4pt,halign=center]
+{\fontsize{14}{18}\selectfont\bfseries\color{cyan!70!white}GLOBAL LEARNING SHOWCASE 2026}\quad{\fontsize{17}{21}\selectfont\color{white}\textcolor{orangelt}{\textbf{Beyond the Syllabus:}} From Curiosity to a Journey of Learning, and Growth to Change the World Meaningfully}
+\end{tcolorbox}
+\end{tcolorbox}
+
+\vspace{\rowgap}
+% ======================= 01 WHY | 02 MEET LUMI =======================
+\begin{minipage}[t]{0.5\linewidth}
+\begin{psec}[equal height group=r1]{01}{Why this matters}
+\lead{Growing older should not mean growing lonely.}
+In \textbf{South Korea, Japan} and many \textbf{Western countries}, more and more older adults now live alone. Their children have moved to other cities, friends visit less often, and whole days can pass without a real conversation. \textbf{This is loneliness, which is not simply being alone but missing meaningful connection.}\par\vspace{4pt}
+Everyday life becomes harder, too. They \textbf{forget whether they took their morning medicine}, skip a meal or miss a clinic appointment, and some struggle to reach a light switch or adjust the heater. Their families worry, but they cannot always be there.\par\vspace{4pt}
+\textbf{LUMI was created for these moments.} It is a friendly companion at home that talks, reminds and helps, while keeping personal data inside the home and letting older adults stay independent.\par\vspace{10pt}
+\begin{tcbraster}[raster columns=3, raster equal height, raster column skip=10pt,
+  darkcard, arc=14pt, left=12pt, right=10pt, top=6pt, bottom=6pt]
+\begin{tcolorbox}{\fontsize{36}{38}\selectfont\bfseries\color{orangelt}1 in 6}\par\vspace{5pt}{\fontsize{12.5}{16.5}\selectfont\color{white}People worldwide experience loneliness}\par\vspace{4pt}{\fontsize{11}{13.5}\selectfont\bfseries\color{cyan}WHO, 2025 [1]}\end{tcolorbox}
+\begin{tcolorbox}{\fontsize{36}{38}\selectfont\bfseries\color{cyan}24\%}\par\vspace{5pt}{\fontsize{12.5}{16.5}\selectfont\color{white}Koreans aged 60+ reported loneliness}\par\vspace{4pt}{\fontsize{11}{13.5}\selectfont\bfseries\color{cyan}OECD, 2025 [2]}\end{tcolorbox}
+\begin{tcolorbox}{\fontsize{36}{38}\selectfont\bfseries\color{cyan}8.4\%}\par\vspace{5pt}{\fontsize{12.5}{16.5}\selectfont\color{white}Aged 65+ in 23 European OECD countries felt lonely most or all of the time}\par\vspace{4pt}{\fontsize{11}{13.5}\selectfont\bfseries\color{cyan}OECD, 2025 [3]}\end{tcolorbox}
+\end{tcbraster}
+\vspace{5pt}
+{\tiny\itshape\color{muted}These statistics use different populations, definitions and survey methods. They give context and are not directly comparable.}\par\vspace{10pt}
+\begin{tcbraster}[raster columns=3, raster equal height, raster column skip=10pt,
+  enhanced, colback=tintgrey, colframe=tintgrey, arc=12pt, left=6pt, right=6pt, top=6pt, bottom=7pt]
+\begin{tcolorbox}\photo{lonely_elder_wide.jpg}{\linewidth}{3.0cm}{width=\linewidth}\par\vspace{5pt}
+{\fontsize{16}{16}\selectfont\color{orange}\ico{\faHeart}{L}}\enspace{\fontsize{13.5}{17}\selectfont\bfseries Loneliness}\par\vspace{2pt}{\small Days can pass with few conversations when living alone.}\end{tcolorbox}
+\begin{tcolorbox}\photo{medication_wide.jpg}{\linewidth}{3.0cm}{width=\linewidth}\par\vspace{5pt}
+{\fontsize{16}{16}\selectfont\color{orange}\ico{\faPills}{M}}\enspace{\fontsize{13.5}{17}\selectfont\bfseries Routines}\par\vspace{2pt}{\small Remembering medication, meals and appointments.}\end{tcolorbox}
+\begin{tcolorbox}
+\newcommand{\chal}[3]{{\fontsize{16}{16}\selectfont\color{orange}\ico{#1}{#2}}\enspace{\fontsize{13.5}{17}\selectfont\bfseries #3}\par\vspace{2pt}}
+\chal{\faWalking}{W}{Mobility}{\small Hard to reach switches or control appliances.}\par\vspace{7pt}
+\chal{\faUserFriends}{F}{Limited support}{\small Family may not always be nearby.}\par\vspace{7pt}
+\chal{\faShieldAlt}{P}{Privacy}{\small Conversations and routines need protection.}
+\end{tcolorbox}
+\end{tcbraster}
+\end{psec}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.485\linewidth}
+\begin{psec}[equal height group=r1]{02}{Meet LUMI}
+\lead{LUMI: Your Intelligent Companion at Home}
+A compact, friendly companion that makes everyday life easier through natural interaction, intelligent assistance and connected home automation.\par\vspace{8pt}
+\begin{minipage}[c]{0.3\linewidth}\centering
+\photo{lumi_robot.jpg}{\linewidth}{7.6cm}{height=7.6cm}
+\par\vspace{3pt}{\fontsize{12.5}{16}\selectfont\bfseries\color{orange}Listen. Understand.\\Assist. Connect.}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.68\linewidth}
+\tcbset{feat/.style={enhanced,colback=tintblue,colframe=tintblue,arc=10pt,left=9pt,right=6pt,top=5pt,bottom=5pt}}
+\newcommand{\feat}[3]{\begin{tcolorbox}[feat]{\fontsize{14.5}{14.5}\selectfont\color{blue}\ico{#1}{#2}}\enspace{\fontsize{12}{16}\selectfont #3}\end{tcolorbox}}
+\begin{tcbraster}[raster columns=2, raster equal height, raster column skip=8pt, raster row skip=7pt]
+\feat{\faMicrophone}{V}{Voice interaction and simple conversations}
+\feat{\faPills}{R}{Medication, meal and appointment reminders}
+\feat{\faCalendarCheck}{P}{Personalized daily routine assistance}
+\feat{\faThermometerHalf}{E}{Environmental monitoring and alerts}
+\feat{\faLightbulb}{S}{Smart lighting and temperature control}
+\feat{\faChartLine}{A}{Unusual activity-pattern detection}
+\end{tcbraster}
+\vspace{7pt}
+\begin{minipage}[c]{0.4\linewidth}\photo{family_care.jpg}{\linewidth}{4.4cm}{width=\linewidth}\end{minipage}\hfill
+\begin{minipage}[c]{0.56\linewidth}
+{\fontsize{16}{16}\selectfont\color{blue}\ico{\faUserFriends}{N}}\enspace{\fontsize{14}{18}\selectfont\bfseries\color{navy}Family stays connected}\par\vspace{3pt}
+{\fontsize{12.5}{17}\selectfont Optional notifications to authorized family members, only with consent. Reassurance, not surveillance.}
+\end{minipage}
+\end{minipage}
+\par\vspace{8pt}
+\begin{tcolorbox}[enhanced,colback=tintgreen,colframe=green,boxrule=1.5pt,arc=12pt,left=12pt,right=12pt,top=8pt,bottom=8pt]
+{\fontsize{17}{17}\selectfont\color{greendk}\ico{\faShieldAlt}{P}}\enspace{\fontsize{16}{20}\selectfont\bfseries\color{greendk}Privacy first: your data stays at home}\par\vspace{6pt}
+\begin{minipage}[c]{0.36\linewidth}
+\begin{tcolorbox}[enhanced,colback=white,colframe=line,boxrule=1pt,arc=10pt,left=8pt,right=8pt,top=5pt,bottom=5pt]
+{\fontsize{12.5}{16}\selectfont\bfseries\color{muted}Typical cloud assistant}\par\vspace{2pt}
+{\fontsize{11.5}{15}\selectfont\color{muted}Voice recordings and daily routines are often sent to remote servers.}
+\end{tcolorbox}
+\end{minipage}\hfill
+{\fontsize{24}{24}\selectfont\bfseries\color{greendk}$\rightarrow$}\hfill
+\begin{minipage}[c]{0.54\linewidth}
+\begin{tcolorbox}[enhanced,colback=white,colframe=green,boxrule=1.5pt,arc=10pt,left=8pt,right=8pt,top=5pt,bottom=5pt]
+{\fontsize{12.5}{16}\selectfont\bfseries\color{greendk}LUMI, local-first}\par\vspace{2pt}
+{\fontsize{11.5}{15}\selectfont Voice, reminders and routine data are processed on the local AI unit inside the home. Nothing leaves the house without the user's consent.}
+\end{tcolorbox}
+\end{minipage}
+\par\vspace{6pt}
+\chip[green]{Local processing}\ \chip[green]{Data minimization}\ \chip[green]{Encrypted storage}\ \chip[green]{Role-based family access}\ \chip[green]{Works offline}
+\end{tcolorbox}
+
+\end{psec}
+\end{minipage}
+
+\vspace{\rowgap}
+% =========================== 03 A DAY WITH LUMI ========================
+\begin{psec}{03}{A day with LUMI \hfill{\fontsize{12.5}{16}\selectfont\mdseries\itshape\color{muted}Illustrative scenario. ``Mrs.\ Kim'' is a fictional persona: 78, lives alone, her daughter works in another city.}}
+\tcbset{moment/.style={enhanced,colback=white,colframe=line,boxrule=1.2pt,arc=12pt,left=9pt,right=8pt,top=10pt,bottom=7pt,
+  overlay={\fill[#1] ([xshift=1pt]frame.north west) rectangle ([xshift=-1pt,yshift=-7pt]frame.north east);}}}
+\newcommand{\moment}[5][blue]{\begin{tcolorbox}[moment=#1]
+{\fontsize{20}{21.5}\selectfont\bfseries\color{navy}#2}\hfill{\fontsize{17}{17}\selectfont\color{#1}#3}\par\vspace{3pt}
+{\fontsize{12.5}{16}\selectfont\bfseries\color{navy}#4}\par\vspace{2pt}{\fontsize{11}{15}\selectfont #5}\end{tcolorbox}}
+\begin{tcbraster}[raster columns=8, raster equal height, raster column skip=9pt]
+\moment{07:30}{\ico{\faSun}{S}}{Good morning}{LUMI greets her by name, reads the weather and turns on the morning lights she approved.}
+\moment[orange]{08:00}{\ico{\faPills}{M}}{Medication}{A gentle voice prompt and LCD message. She says ``done''; the acknowledgement is logged.}
+\moment{12:30}{\ico{\faUtensils}{L}}{Lunch and a chat}{A meal reminder becomes a short conversation about her garden.}
+\moment[green]{15:00}{\ico{\faThermometerHalf}{T}}{Hot afternoon}{DHT22 reads 28\,\textdegree C. Arduino turns the fan on; she can always say ``fan off''.}
+\moment{17:45}{\ico{\faCalendarCheck}{A}}{Tomorrow}{``Your clinic appointment is at 10:00.'' Set by her daughter, an authorized user.}
+\moment{21:30}{\ico{\faMoon}{N}}{Good night}{Lights dim; the door-lock status is confirmed on the display.}
+\moment[orange]{02:10}{\ico{\faHandHoldingHeart}{C}}{Unusual pattern}{No movement back from the hallway for 40 minutes. LUMI gently asks: ``Are you okay?''}
+\moment[orange]{02:12}{\ico{\faUserFriends}{F}}{Family informed}{No reply, so an authorized notification goes to her daughter, only as she agreed.}
+\end{tcbraster}
+\vspace{2pt}
+{\fontsize{14.5}{19}\selectfont\color{navy}\textbf{The feeling we design for:} not being watched, but being looked after. Every action is explainable, can be switched off, and keeps her in control. \textbf{\color{orangedk}LUMI never replaces family, caregivers or medical professionals; it adds a layer of everyday support and connection.}}
+\end{psec}
+
+\vspace{\rowgap}
+% ============ 04 THE EMBEDDED SMART-HOME SYSTEM BEHIND LUMI ============
+\begin{psec}{04}{The embedded smart-home system behind LUMI}
+\begin{minipage}[t]{0.37\linewidth}\vspace{0pt}
+\lead{Before a home can care, it must sense and act.}
+In our Embedded Systems course we designed, wired and simulated a complete smart-home controller on one \textbf{Arduino Mega 2560} in Cirkit Designer. It detects fire and gas, keeps rooms comfortable, reacts to rain, locks the door with a keypad, opens the garage gate, waters the garden and tracks the sun for solar power, all managed through a secure serial-console menu and live LCD dashboards.\par\vspace{6pt}
+\lead{LUMI adds the care: voice, reminders and learning on top of this reliable base.}
+\begin{tcbraster}[raster columns=6, raster column skip=6pt, raster row skip=8pt, raster equal height,
+  darkcard, arc=10pt, left=7pt, right=4pt, top=6pt, bottom=6pt]
+\begin{tcolorbox}{\fontsize{24.5}{26}\selectfont\bfseries\color{cyan}8}\par\vspace{2pt}{\fontsize{10.5}{13}\selectfont\color{white}automated subsystems}\end{tcolorbox}
+\begin{tcolorbox}{\fontsize{24.5}{26}\selectfont\bfseries\color{cyan}14}\par\vspace{2pt}{\fontsize{10.5}{13}\selectfont\color{white}console menu functions}\end{tcolorbox}
+\begin{tcolorbox}{\fontsize{24.5}{26}\selectfont\bfseries\color{cyan}30+}\par\vspace{2pt}{\fontsize{10.5}{13}\selectfont\color{white}sensors, actuators, displays}\end{tcolorbox}
+\begin{tcolorbox}{\fontsize{24.5}{26}\selectfont\bfseries\color{orangelt}2}\par\vspace{2pt}{\fontsize{10.5}{13}\selectfont\color{white}roles: ADMIN / USER}\end{tcolorbox}
+\begin{tcolorbox}{\fontsize{24.5}{26}\selectfont\bfseries\color{orangelt}2}\par\vspace{2pt}{\fontsize{10.5}{13}\selectfont\color{white}modes: AUTO / MANUAL}\end{tcolorbox}
+\begin{tcolorbox}{\fontsize{24.5}{26}\selectfont\bfseries\color{orangelt}4}\par\vspace{2pt}{\fontsize{10.5}{13}\selectfont\color{white}16$\times$2 LCD displays}\end{tcolorbox}
+\end{tcbraster}
+\vspace{8pt}
+\lbl{Eight subsystems}
+\newcommand{\sub}[4]{\begin{tcolorbox}[enhanced,colback=#4,colframe=#4,arc=10pt,left=8pt,right=6pt,top=5pt,bottom=5pt,before skip=0pt,after skip=6pt,equal height group=subs]
+{\fontsize{13.5}{13.5}\selectfont\color{navy}\ico{#1}{#2}}\enspace{\fontsize{11.5}{15}\selectfont\bfseries #3}\end{tcolorbox}}
+\begin{minipage}[t]{0.49\linewidth}
+\sub{\faFire}{F}{Safety: flame + MQ-2 gas}{tintorange}
+\sub{\faThermometerHalf}{C}{Climate: DHT22, AC, heater}{tintblue}
+\sub{\faCloudRain}{W}{Weather: rain sensor}{tintblue}
+\sub{\faLock}{D}{Door: keypad + servo}{tintgrey}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.49\linewidth}
+\sub{\faWarehouse}{G}{Garage gate: AUTO/MANUAL}{tintgrey}
+\sub{\faTint}{I}{Garden watering: soil + pump}{tintgreen}
+\sub{\faSolarPanel}{S}{Solar tracker: 4 LDR, 2 motors}{tintgreen}
+\sub{\faChartLine}{L}{Live dashboard on LCDs}{tintblue}
+\end{minipage}
+
+\end{minipage}\hfill
+\begin{minipage}[t]{0.335\linewidth}\vspace{0pt}\centering
+\begin{tcolorbox}[enhanced,colback=white,colframe=line,boxrule=1.2pt,arc=12pt,left=4pt,right=4pt,top=4pt,bottom=4pt,halign=center]
+\figslot{smart_home_circuit.jpg}{\linewidth}{12.6cm}{}
+\end{tcolorbox}
+{\tiny\color{muted}Full wiring of our smart-home controller around one Arduino Mega 2560 (Cirkit Designer).}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.255\linewidth}\vspace{0pt}
+\lbl{Serial console menu}
+\begin{tcolorbox}[enhanced,colback=term,colframe=cyan!45!term,boxrule=1.2pt,drop shadow={navy!40},arc=12pt,left=10pt,right=8pt,top=8pt,bottom=8pt]
+\ttfamily\fontsize{9.5}{11.2}\selectfont\color{white!85!cyan}%
+\ \ SMART HOME MANAGEMENT\\
+\ \ \ \ \ \ \ \ \ SYSTEM\\[3pt]
+\textcolor{green!70!white}{[ OK ]} System ready.\\[3pt]
+\textcolor{orangelt}{[FAIL]} Password is too short.\\
+\textcolor{orangelt}{[FAIL]} Needs one letter and one digit.\\
+\textcolor{green!70!white}{[ OK ]} Welcome, tao!\\
+\textcolor{green!70!white}{[ OK ]} Temperature sensor is\\
+\ \ \ \ \ \ \ working again.\\[3pt]
+--------- MAIN MENU ---------\\
+Logged in : tao \ Role : USER\\
+Status \ \ \ : \textcolor{green!70!white}{[ALL OK]}\\[3pt]
+{[ 1]} Live dashboard\\
+{[ 2]} Safety \ \ \ \ \ \ \ fire + gas\\
+{[ 3]} Climate \ \ \ \ \ \ temp, AC, heater\\
+{[ 4]} Weather \ \ \ \ \ \ rain\\
+{[ 5]} Door lock \ \ \ \ keypad + servo\\
+{[ 6]} Garage gate \ \ AUTO / MANUAL\\
+{[ 7]} Garden water \ soil + pump\\
+{[ 8]} Solar tracker light + motors\\
+{[ 9]} Settings \ \ \ \ \ (ADMIN)\\
+{[10]} Diagnostics \ \ (ADMIN)\\
+{[11]} My account \ {[12]} Activity log\\
+{[13]} User management (ADMIN)\\
+{[14]} Clear screen \ {[ 0]} Logout
+\end{tcolorbox}
+\vspace{6pt}
+\lbl{Secure by design}
+{\fontsize{11.5}{16}\selectfont
+\begin{itemize}[itemsep=3pt]
+\item Accounts stored on the board; ADMIN-only settings, diagnostics and user management.
+\item Passwords 6--20 characters with a letter and a digit; 5 security questions for recovery.
+\item Activity log and sensor self-check with fault recovery.
+\end{itemize}}
+\end{minipage}
+
+\vspace{10pt}
+\lbl{From embedded controller to caring companion: how the smart-home system powers LUMI}
+{\fontsize{12}{16}\selectfont\renewcommand{\arraystretch}{1.3}
+\begin{tabularx}{\linewidth}{@{}>{\leavevmode\bfseries\color{greendk}}p{0.25\linewidth}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash\leavevmode\bfseries\color{bluedk}}p{0.34\linewidth}@{}}
+\toprule[1.5pt]
+\textcolor{ink}{Smart-home module we built ...} & \textbf{What it guarantees} & \textcolor{ink}{... how LUMI uses it}\\\midrule
+Flame + MQ-2 gas alarms, buzzer, LEDs & Safety logic must run locally, instantly and independently & Gas and flame alerts that work even if the AI unit is offline\\
+DHT22 climate control (AC / heater) & Thresholds and hysteresis keep control stable & Room comfort and temperature preference prediction\\
+Keypad + servo door lock & Physical actions need validation before they execute & Command validation layer and smart access control\\
+AUTO / MANUAL modes (gate, garden) & Automation must never take control away from people & ``Fan off'', ``lights on'': the user can always override\\
+Accounts, roles, security questions & Access control protects people, not only data & Authorized family access and role-based privacy\\
+Activity log and live LCD dashboard & Good data and clear feedback build trust & Consent-based routine data for ML; simple status display\\
+Sensor self-check and fault recovery & Reliable systems report their own problems & Sensors are checked before any alert is trusted\\\bottomrule[1.5pt]
+\end{tabularx}}
+\end{psec}
+\end{minipage}}
+
+% ---------------------------------------------------------------------
+\sbox{\footbox}{\begin{minipage}{\linewidth}
+\begin{tcolorbox}[enhanced,colback=white,opacityback=0.78,frame hidden,borderline={2.2pt}{0pt}{white},arc=18pt,left=18pt,right=18pt,top=10pt,bottom=10pt,drop shadow={navy!22}]
+\begin{minipage}[c]{0.36\linewidth}
+{\fontsize{18}{24.5}\selectfont\itshape\bfseries\color{orangedk}``Technology should not only make homes smarter. It should make everyday life more supportive, comfortable and connected.''}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.4\linewidth}
+{\fontsize{11}{14}\selectfont\color{muted}\textbf{\color{navy}References}\\
+{[1]} World Health Organization (2025). \textit{Social connection and loneliness: global overview and evidence.}\\
+{[2]} OECD (2025). \textit{Inclusive and Sustainable Well-being in Korea.}\\
+{[3]} OECD (2025). \textit{Loneliness indicators among older adults in European OECD countries.}\\
+{[4]} Arduino. \textit{Arduino Mega 2560 Rev3: Official Documentation.}\\
+{[5]} ETSI. \textit{EN 303 645: Cyber Security for Consumer Internet of Things.}\\[2pt]\textit{Photographs and the LUMI render are illustrative images; the circuit is our own Cirkit Designer project.}}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.2\linewidth}\raggedleft
+{\fontsize{12.5}{18}\selectfont\color{muted}\textbf{\color{navy}Team}\\
+Hosen Md Anwar (Team Leader)\\
+Islam Taohidul\\
+Department of Intelligent Computing\\
+Dong-Eui University}
+\end{minipage}
+\end{tcolorbox}
+\end{minipage}}
+
+% ---------------------------------------------------------------------
+\setlength{\colH}{\dimexpr\textheight-\ht\topbox-\dp\topbox-\ht\footbox-\dp\footbox-2\rowgap-2pt\relax}
+\noindent\usebox{\topbox}\par\vspace{\rowgap}
+% =====================================================================
+%  THREE COLUMNS — the last box in each column stretches to the bottom
+% =====================================================================
+\newlength{\cgap}\setlength{\cgap}{5mm}
+\noindent
+% ------------------------------ COLUMN A ------------------------------
+\sbox{\colpartA}{\begin{minipage}[t]{0.325\linewidth}\vspace{0pt}
+\begin{psec}{05}{Research question and objectives}
+\begin{tint}
+\lbl{Research question}
+{\fontsize{15}{20}\selectfont\bfseries\color{navy}How can Machine Learning and Arduino-based Embedded Systems be integrated to develop a privacy-first intelligent companion that supports older adults in independent living?}
+\end{tint}
+\vspace{8pt}
+\lbl{Project objectives}
+{\fontsize{13}{18}\selectfont
+\begin{enumerate}[itemsep=4pt]
+\item Develop an intelligent companion for everyday communication and assistance.
+\item Provide medication, meal and appointment reminders.
+\item Apply ML to learn routines and identify unusual activity patterns.
+\item Integrate Arduino Mega 2560 for sensing and smart-home automation.
+\item Prioritize local processing and protection of personal information.
+\item Support safer and more independent daily living.
+\end{enumerate}}
+\end{psec}
+\vspace{\cgap}
+\begin{psec}{06}{System architecture}
+\centering
+\includegraphics{parts/architecture.pdf}
+\par\vspace{8pt}\raggedright
+{\fontsize{13}{18}\selectfont The local AI unit handles interaction, speech and Machine Learning \textbf{inside the home}, so voice and routine data stay private. Arduino Mega 2560 manages sensors, actuators, timing and essential safety logic, exactly the role it plays in our smart-home controller. Commands are validated before any physical action, and safety keeps working if the AI unit or internet is unavailable.}\par\vspace{8pt}
+\begin{tint}[colback=tintgreen,colframe=green,boxrule=1.5pt]
+{\fontsize{12}{16.5}\selectfont\textbf{\color{greendk}Hardware distinction:} Arduino Mega 2560 is the main embedded controller. It is not presented as the processor running a modern conversational AI model.}
+\end{tint}
+\end{psec}
+\end{minipage}}
+\begin{minipage}[t][\colH][t]{0.325\linewidth}\vspace{0pt}
+\usebox{\colpartA}\par\vspace{\cgap}
+
+\begin{psecF}{\dimexpr\colH-\ht\colpartA-\dp\colpartA-\cgap\relax}{07}{System implementation}
+\renewcommand{\arraystretch}{1.2}
+{\fontsize{12.5}{16}\selectfont\bfseries\color{greendk}A. EMBEDDED HARDWARE}\par\vspace{3pt}
+{\fontsize{11.5}{15}\selectfont
+\begin{tabularx}{\linewidth}{@{}>{\bfseries}p{0.36\linewidth}>{\raggedright\arraybackslash}X@{}}
+\toprule[1.5pt]
+Component & \textbf{Purpose}\\\midrule
+Arduino Mega 2560 & Main embedded controller\\
+DHT22 & Temperature and humidity monitoring\\
+PIR motion sensor & Motion and activity sensing\\
+Gas sensor & Detect potentially hazardous gas levels\\
+Flame sensor & Detect flame-related signals\\
+Servo motor & Demonstration of smart access control\\
+Relay module & Control connected electrical loads\\
+LEDs / Buzzer & Visual status, alerts and audible notifications\\
+LCD display & Display system information\\\bottomrule[1.5pt]
+\end{tabularx}}\par\vfill
+{\fontsize{12.5}{16}\selectfont\bfseries\color{bluedk}B. INTELLIGENT SOFTWARE}\par\vspace{3pt}
+{\fontsize{11.5}{15}\selectfont
+\begin{tabularx}{\linewidth}{@{}>{\bfseries}p{0.36\linewidth}>{\raggedright\arraybackslash}X@{}}
+\toprule[1.5pt]
+Module & \textbf{Function}\\\midrule
+Voice interface & Receive spoken requests\\
+Speech processing & Convert speech into commands\\
+Conversational AI & Generate responses\\
+Reminder scheduler & Manage scheduled reminders\\
+Routine analysis & Learn patterns from activity data\\
+Anomaly detection & Identify unusual patterns\\
+Command interface & Communicate with Arduino\\
+Validation layer & Check commands before device control\\\bottomrule[1.5pt]
+\end{tabularx}}\par\vfill
+\end{psecF}
+\end{minipage}\hfill
+% ------------------------------ COLUMN B ------------------------------
+\sbox{\colpartB}{\begin{minipage}[t]{0.325\linewidth}\vspace{0pt}
+\begin{psec}{08}{Machine Learning approach}
+\textbf{Making everyday assistance more personalized.} The ML component analyzes routine-related information to understand patterns and identify deviations.\par\vspace{8pt}
+\newcommand{\mlcard}[3]{\begin{tcolorbox}[enhanced,colback=tintgrey,colframe=tintgrey,arc=12pt,left=10pt,right=10pt,top=7pt,bottom=7pt,before skip=0pt,after skip=8pt]
+{\fontsize{14.5}{18}\selectfont\bfseries\color{navy}{\color{blue}#1}\enspace #2}\par\vspace{4pt}
+{\fontsize{11.5}{16}\selectfont #3}\end{tcolorbox}}
+\mlcard{\ico{\faCalendarCheck}{1}}{1. Routine-pattern learning}{\textbf{Input:} time of day, motion-event frequency, occupancy duration and confirmed routine events. \textbf{Task:} identify recurring activity patterns. \textbf{Methods:} classification or clustering. \textbf{Output:} learned routine patterns that support personalized assistance.}
+\mlcard{\ico{\faChartLine}{2}}{2. Unusual activity-pattern detection}{\textbf{Input:} deviations from established activity patterns. \textbf{Task:} identify potentially unusual behaviour. \textbf{Method:} Isolation Forest or another suitable anomaly-detection model. \textbf{Output:} a gentle check-in or an authorized notification, depending on user preferences.}
+\mlcard{\ico{\faThermometerHalf}{3}}{3. Environmental preference prediction}{\textbf{Input:} time, room temperature and previous user preferences. \textbf{Task:} estimate preferred environmental settings. \textbf{Methods:} regression or decision trees. \textbf{Output:} suggested lighting or temperature settings.}
+\begin{tint}
+{\fontsize{12}{16.5}\selectfont\textbf{\color{navy}ML is not the same as conversational AI.} Speech recognition and language-model responses are separate components. The routine-analysis model is the part evaluated as a conventional ML task.}
+\end{tint}
+\end{psec}
+\vspace{\cgap}
+\begin{psec}{09}{Experimental methodology}
+\newcommand{\step}[4][blue]{\begin{tcolorbox}[enhanced,colback=tintgrey,colframe=tintgrey,arc=10pt,left=54pt,right=10pt,top=4pt,bottom=4pt,before skip=0pt,after skip=7pt,
+  overlay={\node[circle,fill=#1,text=white,font=\fontsize{14.5}{14.5}\selectfont\bfseries,minimum size=32pt] at ([xshift=27pt]frame.west) {#2};}]
+{\fontsize{13}{16.5}\selectfont\bfseries\color{navy}#3}\par\vspace{1pt}{\fontsize{11.5}{15.5}\selectfont #4}\end{tcolorbox}}
+\step{1}{Define test scenarios}{Voice commands, reminders, temperature thresholds, sensor alerts, routine patterns and offline operation.}
+\step{2}{Collect test observations}{Record input conditions, expected behaviour, actual outputs and response times.}
+\step{3}{Train and test the ML model}{Prepare the dataset, train the model and evaluate it on unseen test examples.}
+\step[green]{4}{Evaluate embedded reliability}{Check sensor readings, actuator responses, alerts and independent Arduino operation.}
+\step{5}{Analyze results}{Calculate success rate, response time, precision, recall and F1-score.}
+\lbl{Evaluation measures}
+\chip{Command success rate}\ \chip{Response time}\ \chip{Activation accuracy}\\[6pt]
+\chip{Reminder reliability}\ \chip{Precision / recall / F1}\ \chip{Offline functions}
+\par\vspace{6pt}
+\begin{tcolorbox}[enhanced,colback=tintgrey,colframe=tintgrey,arc=12pt,left=8pt,right=8pt,top=6pt,bottom=6pt]
+\begin{minipage}[c]{0.6\linewidth}
+\resizebox{\linewidth}{!}{%
+\includegraphics{parts/testbench.pdf}}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.37\linewidth}
+{\fontsize{11.5}{15.5}\selectfont\textbf{\color{greendk}Test bench.} The Arduino Mega 2560, sensors, actuators and serial console of our smart-home controller are used to test LUMI's embedded layer, with every result logged.}
+\end{minipage}
+\end{tcolorbox}
+
+\end{psec}
+\end{minipage}}
+\begin{minipage}[t][\colH][t]{0.325\linewidth}\vspace{0pt}
+\usebox{\colpartB}\par\vspace{\cgap}
+
+\begin{psecF}{\dimexpr\colH-\ht\colpartB-\dp\colpartB-\cgap\relax}{10}{Discussion and limitations}
+\fontsize{12}{16.5}\selectfont
+\lbl{Key evaluation questions}
+\begin{itemize}[itemsep=4pt]
+\item Does the voice interface correctly execute the requested device action?
+\item Does the embedded controller respond consistently to sensor inputs?
+\item Do reminders arrive at their scheduled times?
+\item Can essential Arduino safety functions continue when the AI unit is disconnected?
+\item Can the ML model identify unusual patterns in unseen test data?
+\end{itemize}
+\vfill
+\lbl[orangedk]{Current limitations and considerations}
+\begin{itemize}[itemsep=4pt]
+\item Small test datasets may not represent real-world behaviour.
+\item Simulated activity data cannot establish effectiveness with older adults.
+\item Sensor readings can be affected by environmental conditions.
+\item Voice recognition may be affected by noise, accents and speech differences.
+\item Local processing reduces unnecessary external data exposure but does not guarantee security.
+\item Anomaly detection is not medical diagnosis or guaranteed fall detection.
+\item A reminder acknowledgement does not prove that medication was taken.
+\end{itemize}
+\end{psecF}
+\end{minipage}\hfill
+% ------------------------------ COLUMN C ------------------------------
+\sbox{\colpartC}{\begin{minipage}[t]{0.325\linewidth}\vspace{0pt}
+\begin{psec}{11}{Experimental results}
+\illus\par\vspace{6pt}
+{\fontsize{11}{15}\selectfont\color{orangedk}Illustrative synthetic dataset. Replace with actual measurements. Values are internally consistent demonstration values, not verified LUMI results.}\par\vspace{8pt}
+\newcommand{\gtitle}[1]{{\fontsize{12.5}{16}\selectfont\bfseries\itshape\color{navy}#1}\par\vspace{1pt}}
+\newcommand{\gcap}[1]{\par\vspace{1pt}{\fontsize{10.5}{13.5}\selectfont\color{muted}#1}}
+\tcbset{gcard/.style={enhanced,colback=white,colframe=line,boxrule=1.2pt,arc=12pt,left=6pt,right=6pt,top=6pt,bottom=6pt}}
+\begin{tcbraster}[raster columns=2, raster equal height, raster column skip=9pt, raster row skip=9pt, gcard]
+\begin{tcolorbox}
+\gtitle{A \textperiodcentered\ Voice command success}
+\includegraphics{parts/graphA.pdf}
+\gcap{19/20 \textperiodcentered\ 18/20 \textperiodcentered\ 20/20 \textperiodcentered\ 18/20. \textbf{Overall 75/80 = 93.75\%.}}
+\end{tcolorbox}
+\begin{tcolorbox}
+\gtitle{B \textperiodcentered\ Average response time}
+\includegraphics{parts/graphB.pdf}
+\gcap{Hypothetical interactions. Mean = 0.725 s. Define start/end of timing precisely.}
+\end{tcolorbox}
+\begin{tcolorbox}
+\gtitle{C \textperiodcentered\ Routine-pattern classification}
+\includegraphics{parts/graphC.pdf}
+\gcap{Computed from the confusion matrix below (n = 100, synthetic).}
+\end{tcolorbox}
+\begin{tcolorbox}
+\gtitle{D \textperiodcentered\ Temperature and automated fan}
+\includegraphics{parts/graphD.pdf}
+\gcap{Readings every 5 min; fan ON above the threshold, same logic as our smart-home climate module.}
+\end{tcolorbox}
+\end{tcbraster}
+\end{psec}
+\vspace{\cgap}
+\begin{psec}{12}{Test summary and model detail}
+\begin{minipage}[t]{0.56\linewidth}\vspace{0pt}
+{\fontsize{11.5}{15.5}\selectfont\renewcommand{\arraystretch}{1.3}
+\begin{tabularx}{\linewidth}{@{}>{\bfseries}X l l@{}}
+\toprule[1.5pt]
+Test & \textbf{Trials} & \textbf{Result}\\\midrule
+Voice commands & 80 & 75 successful\\
+Reminder delivery & 20 & 20 delivered\\
+Sensor alerts & 20 & 19 triggered\\
+Offline functions & 6 & 5 available\\\bottomrule[1.5pt]
+\end{tabularx}}\par\vspace{6pt}
+\illus[ILLUSTRATIVE, NOT MEASURED]
+\end{minipage}\hfill
+\begin{minipage}[t]{0.41\linewidth}\vspace{0pt}\centering
+{\fontsize{11}{13.5}\selectfont\bfseries Confusion matrix (n = 100)}\par\vspace{4pt}
+\includegraphics{parts/matrix.pdf}\par\vspace{2pt}
+{\fontsize{10}{12.5}\selectfont\color{muted}Rows: actual \textperiodcentered\ Columns: predicted}
+\end{minipage}
+\par\vspace{8pt}
+{\fontsize{11.5}{16}\selectfont Precision 41/(41+6) = 87.2\% \textperiodcentered\ Recall 41/(41+9) = 82.0\% \textperiodcentered\ F1 $\approx$ 84.5\%. In the real evaluation, failures are documented rather than excluded, and each result includes its test conditions.}
+\end{psec}
+\vspace{\cgap}
+\begin{psec}{13}{Learning and academic growth}
+\begin{tint}[before skip=0pt,after skip=7pt]
+{\fontsize{14}{18}\selectfont\bfseries\color{navy}\ico{\faBrain}{M}\enspace Machine Learning}\par\vspace{3pt}
+{\fontsize{11.5}{16}\selectfont Dataset preparation \textperiodcentered\ Feature selection \textperiodcentered\ Classification \textperiodcentered\ Pattern recognition \textperiodcentered\ Anomaly detection \textperiodcentered\ Model evaluation}
+\end{tint}
+\begin{tint}[colback=tintgreen,colframe=tintgreen,before skip=0pt,after skip=7pt]
+{\fontsize{14}{18}\selectfont\bfseries\color{navy}\ico{\faMicrochip}{E}\enspace Embedded Systems}\par\vspace{3pt}
+{\fontsize{11.5}{16}\selectfont Arduino programming \textperiodcentered\ Sensor integration \textperiodcentered\ Actuator control \textperiodcentered\ Real-time automation \textperiodcentered\ Hardware debugging \textperiodcentered\ Fault handling}
+\end{tint}
+{\fontsize{12}{16.5}\selectfont\textbf{\color{orangedk}Biggest learning outcome:} ML taught me to extract patterns from data; Embedded Systems taught me to act on the physical world. Building the smart-home controller taught me to make hardware reliable, and LUMI showed me who that reliability is for.}
+\end{psec}
+\end{minipage}}
+\begin{minipage}[t][\colH][t]{0.325\linewidth}\vspace{0pt}
+\usebox{\colpartC}\par\vspace{\cgap}
+
+\begin{psecFnavy}{\dimexpr\colH-\ht\colpartC-\dp\colpartC-\cgap\relax}{14}{Conclusion and future work}
+{\fontsize{12.5}{17.5}\selectfont\color{white!90!navy}LUMI demonstrates an approach to integrating Machine Learning, local AI processing and Arduino-based Embedded Systems to support older adults in everyday independent living, connecting intelligent interaction with practical home automation while emphasizing privacy, reliability and human-centred design.}\par\vfill
+{\fontsize{12}{15.5}\selectfont\bfseries\color{cyan}FUTURE DEVELOPMENT}\par\vspace{3pt}
+{\fontsize{11.5}{16}\selectfont\color{white}
+\begin{enumerate}[itemsep=2pt]
+\item Improve local conversational AI and speech recognition.
+\item Expand personalized routine learning.
+\item Conduct larger, more representative evaluations.
+\item Improve accessibility and multilingual interaction.
+\item Develop secure family communication features.
+\item Expand smart-home integration and safety testing.
+\end{enumerate}}\par\vfill
+\begin{tcolorbox}[enhanced,colback=white,opacityback=0.07,frame hidden,borderline={1.2pt}{0pt}{orangelt},arc=12pt,left=12pt,right=12pt,top=8pt,bottom=8pt]
+{\fontsize{18}{22}\selectfont\bfseries\color{orangelt}From a smart home to a caring home.}\par\vspace{3pt}
+{\fontsize{12.5}{17}\selectfont\color{white!90!navy}Two courses, one board, one goal: technology that helps people feel safe, capable and less alone.}
+\end{tcolorbox}
+\end{psecFnavy}
+\end{minipage}
+
+\par\vspace{\rowgap}
+\noindent\usebox{\footbox}
+\end{document}

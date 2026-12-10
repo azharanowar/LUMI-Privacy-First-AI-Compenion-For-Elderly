@@ -1,0 +1,12 @@
+\input{partpre}
+\begin{document}
+\setlength{\hsize}{328.41101pt}\setlength{\linewidth}{328.41101pt}\setlength{\textwidth}{328.41101pt}%
+\begin{tikzpicture}
+\begin{axis}[lumi, height=4.5cm, xbar, bar width=0.6cm, xmin=0, xmax=1.25, xtick={0,0.5,1.0}, xmajorgrids, ymajorgrids=false,
+  xticklabel={\pgfmathprintnumber[fixed,precision=1]{\tick}\,s},
+  symbolic y coords={Status,Remind,Temp.,Light}, ytick=data, enlarge y limits=0.2, enlarge x limits={0.02,upper},
+  nodes near coords={\pgfmathprintnumber[fixed,fixed zerofill,precision=2]{\pgfplotspointmeta}\,s}, nodes near coords align=horizontal]
+\addplot[fill=blue,draw=none] coordinates {(0.70,Light) (0.90,Temp.) (0.50,Remind) (0.80,Status)};
+\end{axis}
+\end{tikzpicture}
+\end{document}
