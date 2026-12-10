@@ -1,0 +1,16 @@
+\input{partpre}
+\begin{document}
+\setlength{\hsize}{706.00305pt}\setlength{\linewidth}{706.00305pt}\setlength{\textwidth}{706.00305pt}%
+\begin{tikzpicture}[
+  box/.style={draw=#1,line width=1.5pt,rounded corners=10pt,fill=white,
+    minimum width=0.97\linewidth,text width=0.97\linewidth-24pt,inner sep=8pt,align=left},
+  box/.default=blue, node distance=0.5cm,
+  arr/.style={-{Triangle[length=10pt,width=12pt]},line width=3pt,draw=#1}, arr/.default=blue]
+\node[box=line,fill=tintgrey] (u) {{\fontsize{13.5}{16.5}\selectfont\bfseries OLDER ADULT / USER}\\{\fontsize{11.5}{15}\selectfont\color{muted}Voice commands \textperiodcentered\ Reminders \textperiodcentered\ Everyday interaction}};
+\node[box,fill=tintblue,below=of u] (i) {{\fontsize{13.5}{16.5}\selectfont\bfseries LUMI INTERFACE}\\{\fontsize{11.5}{15}\selectfont\color{muted}Microphone \textperiodcentered\ Speaker \textperiodcentered\ Display \textperiodcentered\ User feedback}};
+\node[box,fill=tintblue,below=of i] (a) {{\fontsize{13.5}{16.5}\selectfont\bfseries LOCAL AI PROCESSING UNIT \textcolor{greendk}{(inside the home)}}\\{\fontsize{11.5}{15}\selectfont\color{muted}Speech recognition \textperiodcentered\ Conversation \textperiodcentered\ ML inference \textperiodcentered\ Routine analysis}};
+\node[box=greendk,fill=greendk,below=1.2cm of a] (m) {{\fontsize{14.5}{17.5}\selectfont\bfseries\color{white}ARDUINO MEGA 2560}\\{\fontsize{11.5}{15}\selectfont\color{tintgreen}Sensor acquisition \textperiodcentered\ Command validation \textperiodcentered\ Real-time control \textperiodcentered\ Safety logic}};
+\node[box=green,fill=tintgreen,below=of m] (s) {{\fontsize{13.5}{16.5}\selectfont\bfseries SENSORS AND ACTUATORS}\\{\fontsize{11.5}{15}\selectfont\color{muted}DHT22 \textperiodcentered\ PIR \textperiodcentered\ Gas \textperiodcentered\ Flame \textperiodcentered\ LEDs \textperiodcentered\ Buzzer \textperiodcentered\ Relay \textperiodcentered\ Servo \textperiodcentered\ LCD}};
+\draw[arr] (u) -- (i); \draw[arr] (i) -- (a); \draw[arr=green] (a) -- node[right=6pt,font=\fontsize{11}{13.5}\selectfont\bfseries\color{greendk}]{local serial link \textperiodcentered\ validated commands} (m); \draw[arr=green] (m) -- (s);
+\end{tikzpicture}
+\end{document}

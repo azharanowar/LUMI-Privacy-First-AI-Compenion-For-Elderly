@@ -1,0 +1,11 @@
+\input{partpre}
+\begin{document}
+\setlength{\hsize}{328.41101pt}\setlength{\linewidth}{328.41101pt}\setlength{\textwidth}{328.41101pt}%
+\begin{tikzpicture}
+\begin{axis}[lumi, height=4.5cm, ybar, bar width=1.0cm, ymin=0, ymax=114, ytick={0,50,100}, yticklabel={\pgfmathprintnumber{\tick}\%},
+  symbolic x coords={Precision,Recall,F1}, xtick=data, enlarge x limits=0.28,
+  nodes near coords={\pgfmathprintnumber[fixed,fixed zerofill,precision=1]{\pgfplotspointmeta}\%}]
+\addplot[fill=green,draw=none] coordinates {(Precision,87.2) (Recall,82.0) (F1,84.5)};
+\end{axis}
+\end{tikzpicture}
+\end{document}

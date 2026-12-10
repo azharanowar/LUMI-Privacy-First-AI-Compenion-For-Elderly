@@ -1,0 +1,149 @@
+% =====================================================================
+%  LUMI: A0 PORTRAIT academic poster (841 x 1189 mm)
+%  Global Learning Showcase 2026 · Dong-Eui University
+% ---------------------------------------------------------------------
+%  OVERLEAF: New Project > Upload Project > choose this .zip.
+%  Compiler: pdfLaTeX (default). Overleaf recompiles automatically; if boxes
+%  look uneven after an edit, click Recompile once more (heights are stored).
+%
+%  All images are included in the figures/ folder:
+%     logo.png, lumi_robot.jpg, lonely_elder_wide.jpg, medication_wide.jpg,
+%     family_care.jpg, smart_home_circuit.jpg
+%
+%  EDIT YOUR DETAILS in the "PERSONAL DETAILS" block below.
+% =====================================================================
+\documentclass[border=0pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[scaled=0.95]{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage{anyfontsize}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,calc,shadows,fadings}
+\usepackage{eso-pic}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage[most]{tcolorbox}
+\usepackage{enumitem}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{amssymb}
+\usepackage{sansmath}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\hyphenpenalty=10000
+\exhyphenpenalty=10000
+\makeatletter\g@addto@macro\@parboxrestore{\raggedright}\makeatother
+\graphicspath{{figures/}{./}{Figures/}}
+% \ifimage{file}{found}{missing}: looks in figures/, the main folder and Figures/
+\newcommand{\ifimage}[3]{\IfFileExists{figures/#1}{#2}{\IfFileExists{#1}{#2}{\IfFileExists{Figures/#1}{#2}{#3}}}}
+
+% ---------- PERSONAL DETAILS ----------
+\newcommand{\students}{Hosen Md Anwar \& Islam Taohidul}
+
+\newcommand{\course}{Machine Learning and Embedded Systems}
+
+% ---------- ICONS: Font Awesome 5 on Overleaf, simple fallback elsewhere ----------
+\newcommand{\icoFA}[2]{\ifdefined#1#1\else\icoFB{}{#2}\fi}
+\newcommand{\icoFB}[2]{\tikz[baseline=-0.6ex]\node[circle,draw,line width=1pt,inner sep=1pt,font=\bfseries\scriptsize]{#2};}
+\IfFileExists{fontawesome5.sty}{\usepackage{fontawesome5}\let\ico\icoFA}{\let\ico\icoFB}
+% \ico{\faFire}{F} -> uses \faFire when available, else a circled letter
+
+% ---------- COLOURS ----------
+\definecolor{navy}{HTML}{0B1F3A}
+\definecolor{blue}{HTML}{0B6FA4}
+\definecolor{bluedk}{HTML}{0B5E8E}
+\definecolor{cyan}{HTML}{5EC8F2}
+\definecolor{tintblue}{HTML}{E8F4FB}
+\definecolor{tintgrey}{HTML}{F1F6FA}
+\definecolor{bg}{HTML}{F4F7FB}
+\definecolor{line}{HTML}{DCE4EE}
+\definecolor{ink}{HTML}{1F2A3A}
+\definecolor{muted}{HTML}{4A5B70}
+\definecolor{orange}{HTML}{C2410C}
+\definecolor{orangelt}{HTML}{F39A3D}
+\definecolor{orangedk}{HTML}{9A3412}
+\definecolor{tintorange}{HTML}{FFF3E6}
+\definecolor{green}{HTML}{1F8A5B}
+\definecolor{greendk}{HTML}{14532D}
+\definecolor{tintgreen}{HTML}{ECF8F1}
+\definecolor{term}{HTML}{111827}
+\pagecolor{bg}
+\color{ink}
+
+% ---------- TYPE ----------
+\newcommand{\body}{\fontsize{14.5}{20.5}\selectfont}
+\renewcommand{\small}{\fontsize{12.5}{17}\selectfont}
+\renewcommand{\tiny}{\fontsize{11}{14}\selectfont}
+\newcommand{\sechead}{\fontsize{24}{28}\selectfont\bfseries}
+\newcommand{\lbl}[2][bluedk]{{\fontsize{13}{16.5}\selectfont\bfseries\color{#1}\MakeUppercase{#2}}\par\vspace{4pt}}
+\newcommand{\lead}[1]{{\fontsize{17}{22}\selectfont\bfseries\color{navy}#1}\par\vspace{5pt}}
+\setlist{nosep,leftmargin=1.2em,itemsep=3pt}
+
+% ---------- BOXES ----------
+% \begin{psec}[options]{NN}{Title} ... \end{psec}
+\newtcolorbox{psec}[3][]{enhanced, colback=white, opacityback=0.78, frame hidden, borderline={2.2pt}{0pt}{white}, arc=18pt, drop fuzzy shadow=navy!22,
+  left=14pt, right=14pt, top=10pt, bottom=10pt,
+  before upper={\body\raggedright{\sechead\textcolor{blue}{#2}\hspace{10pt}\textcolor{navy}{#3}}\par\vspace{8pt}},
+  #1}
+% Section box with a fixed height whose content can use \vfill (last box of a column)
+\newtcolorbox{psecF}[4][]{enhanced, colback=white, opacityback=0.78, frame hidden, borderline={2.2pt}{0pt}{white}, arc=18pt, drop fuzzy shadow=navy!22,
+  left=14pt, right=14pt, top=10pt, bottom=10pt, height=#2,
+  before upper={\vbox to \tcbtextheight\bgroup\boxmaxdepth=0pt\body\raggedright{\sechead\textcolor{blue}{#3}\hspace{10pt}\textcolor{navy}{#4}}\par\vspace{8pt}},
+  after upper={\egroup}, #1}
+\newtcolorbox{psecFnavy}[4][]{enhanced, interior style={top color=navy!88!blue, bottom color=navy}, colframe=cyan!55!white, boxrule=1.4pt, arc=18pt, drop fuzzy shadow=navy!45,
+  left=14pt, right=14pt, top=10pt, bottom=10pt, height=#2,
+  before upper={\vbox to \tcbtextheight\bgroup\boxmaxdepth=0pt\body\raggedright\color{white}{\sechead\textcolor{cyan}{#3}\hspace{10pt}\textcolor{white}{#4}}\par\vspace{8pt}},
+  after upper={\egroup}, #1}
+\newtcolorbox{tint}[1][]{enhanced, colback=tintblue, colframe=tintblue, arc=12pt,
+  left=12pt,right=12pt,top=8pt,bottom=8pt, before upper=\raggedright, #1}
+\newcommand{\placeholder}[3]{%
+  \tikz{\node[draw=muted!60,dashed,line width=2pt,rounded corners=12pt,fill=tintgrey,
+  minimum width=#1,minimum height=#2,align=center,text width=#1-20pt,font=\small\color{muted}]{#3};}}
+% \figslot{file}{width}{height}{placeholder text}
+\newcommand{\figslot}[4]{\ifimage{#1}{\includegraphics[width=#2,height=#3,keepaspectratio]{#1}}{\placeholder{#2}{#3}{Missing image: \detokenize{#1}}}}
+% \photo{file}{box width}{box height}{includegraphics options}: rounded, centre-cropped photo
+\newcommand{\photo}[4]{\ifimage{#1}{\begin{tikzpicture}\begin{scope}
+  \clip[rounded corners=10pt] (0,0) rectangle (#2,#3);
+  \node[anchor=center,inner sep=0pt] at ($(0,0)!0.5!(#2,#3)$) {\includegraphics[#4]{#1}};
+  \end{scope}\end{tikzpicture}}{\placeholder{#2}{#3}{Missing image: \detokenize{#1}}}}
+\newcommand{\illus}[1][ILLUSTRATIVE SYNTHETIC DATA, NOT MEASURED]{%
+  \tikz[baseline=(b.base)]\node[fill=tintorange,draw=orange,line width=1.5pt,rounded corners=10pt,
+  inner xsep=10pt,inner ysep=5pt,font=\fontsize{13}{15}\selectfont\bfseries\color{orangedk}](b){#1};}
+\newcommand{\chip}[2][blue]{\tikz[baseline=(c.base)]\node[draw=#1,line width=1.5pt,rounded corners=11pt,
+  inner xsep=10pt,inner ysep=5pt,font=\small](c){#2};}
+% big number tile: {number}{label}{colour}
+\newcommand{\kpi}[3]{\begin{tcolorbox}[enhanced,colback=navy,colframe=navy,arc=12pt,left=10pt,right=8pt,top=8pt,bottom=8pt,equal height group=kpi]
+  {\fontsize{38}{40}\selectfont\bfseries\color{#3}#1}\par\vspace{4pt}{\fontsize{13}{17}\selectfont\color{white}#2}\end{tcolorbox}}
+
+% ---------- CHART STYLE ----------
+\pgfplotsset{lumi/.style={
+  width=\linewidth, height=6.2cm, axis lines*=left, ymajorgrids, grid style={line width=0.8pt,draw=line},
+  axis line style={draw=muted,line width=1.2pt}, tick style={draw=none},
+  tick label style={font=\sansmath\tiny\color{muted}}, label style={font=\tiny},
+  nodes near coords style={font=\sansmath\fontsize{13}{15}\selectfont\bfseries\color{ink}},
+  enlarge x limits=0.18}}
+
+% ---------- LUMI ROBOT (original vector drawing) ----------
+\newcommand{\lumirobot}[1]{%
+\begin{tikzpicture}[scale=#1]
+  \fill[cyan!35] (0,-3.9) ellipse (2.6cm and 0.28cm);
+  \fill[navy,rounded corners=0.5cm] (-1.7,-3.8) rectangle (1.7,-2.6);
+  \fill[navy!80,rounded corners=0.15cm] (-0.42,-2.75) rectangle (0.42,-1.9);
+  \filldraw[fill=white,draw=navy,line width=4pt] (0,0.6) circle (2.6cm);
+  \fill[navy] (0,0.6) circle (2.05cm);
+  \draw[cyan,line width=2.5pt,dash pattern=on 6pt off 5pt] (0,0.6) circle (2.3cm);
+  \fill[cyan] (-0.8,0.8) ellipse (0.34cm and 0.46cm);
+  \fill[cyan] (0.8,0.8) ellipse (0.34cm and 0.46cm);
+  \draw[orangelt,line width=5pt,line cap=round] (-0.72,-0.2) .. controls (-0.3,-0.65) and (0.3,-0.65) .. (0.72,-0.2);
+  \fill[cyan] (-0.9,-3.2) circle (0.15cm); \fill[orangelt] (0,-3.2) circle (0.15cm); \fill[cyan] (0.9,-3.2) circle (0.15cm);
+\end{tikzpicture}}
+
+
+% ---------- STYLE: dark panels with rim lighting ----------
+\tcbset{darkcard/.style={enhanced, interior style={top color=navy!80!blue, bottom color=navy}, colframe=cyan!55!white, boxrule=1.2pt, drop fuzzy shadow=navy!40}}
