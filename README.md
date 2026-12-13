@@ -37,7 +37,7 @@ DEU Global Learning Showcase 2026 · *My Favorite Course, My Learning, My Growth
 <!-- VIDEO PLAYER: in the GitHub editor, drag LUMI_Video_10MB.mp4 onto the empty line below this comment. GitHub uploads it and inserts the link, which shows as a play-able video. -->
 
 
-▶️ **[Watch the full video (6:33) on Google Drive](https://drive.google.com/file/d/1sktY2rpdKL-qA2O_rDfxjoOqmUlj2MC0/view?usp=sharing)**
+▶️ **[Watch the full video (6:33) on Google Drive](https://drive.google.com/file/d/1LErmxXZLA98LwvCxo0HY7EDAK2jtRT1N/view?usp=sharing)**
 ---
 
 ## Contents
