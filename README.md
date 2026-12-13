@@ -11,7 +11,7 @@ DEU Global Learning Showcase 2026 · *My Favorite Course, My Learning, My Growth
 **Beyond the Syllabus:** From Curiosity to a Journey of Learning, and Growth to Change the World Meaningfully
 
 [![Live circuit simulation](https://img.shields.io/badge/▶%20Try%20the%20live%20circuit-Cirkit%20Designer-23573A?style=for-the-badge)](https://app.cirkitdesigner.com/project/5982eb75-69e9-4654-a371-f9c19e68cb41)
-[![Poster PDF](https://img.shields.io/badge/Poster-A0%20PDF-C25400?style=for-the-badge)](docs/LUMI_Poster_A0.pdf)
+[![Poster PDF](https://img.shields.io/badge/Poster-900×1200%20mm%20PDF-C25400?style=for-the-badge)](docs/LUMI_Poster_900x1200.pdf)
 
 </div>
 
@@ -22,10 +22,28 @@ DEU Global Learning Showcase 2026 · *My Favorite Course, My Learning, My Growth
 | **Advisor** | Prof. Hamdi Ahmed |
 | **Key words** | AI companion, smart home, Arduino Mega 2560, Machine Learning, privacy-first, elderly independent living |
 
+> 📱 **Scanned the QR code on our poster?** Welcome! The printed poster has room for only a short summary. This page holds the full story of LUMI: why we built it, how it works, what makes it different, the demo video and our live smart-home circuit.
+
+---
+
+## 🎬 Demo Video
+
+<p align="center">
+  <a href="LUMI_Video.mp4"><img src="lumi_preview.gif" width="90%" alt="LUMI demo preview: a day with LUMI and the smart-home simulation"></a>
+</p>
+
+**Full video (6:22):** press ▶ below to watch the whole LUMI story, from the problem and how LUMI works, through a day with LUMI, to the Arduino smart-home simulation.
+
+<!-- VIDEO PLAYER: in the GitHub editor, drag LUMI_Video_10MB.mp4 onto the empty line below this comment. GitHub uploads it and inserts the link, which shows as a play-able video. -->
+
+
+📥 **Full-quality 1080p version:** [LUMI_Video.mp4](LUMI_Video.mp4)
+
 ---
 
 ## Contents
 
+0. [Demo Video](#-demo-video)
 1. [Project Overview](#1-project-overview)
 2. [System Configuration and Design](#2-system-configuration-and-design)
 3. [Development and Implementation Results](#3-development-and-implementation-results)
@@ -209,7 +227,9 @@ The complete smart-home controller from our Embedded Systems course is available
 3. The actuators LUMI builds on: servo door lock, garage gate, pump, fan, buzzer and the 4 LCD dashboards.
 4. Zoom into any part of the board to follow each connection, from sensor to controller to actuator.
 
-**Poster:** [LUMI_Poster_A0.pdf](docs/LUMI_Poster_A0.pdf)
+**Demo video:** see [Demo Video](#-demo-video) at the top, or [download the 1080p video](LUMI_Video.mp4).
+
+**Poster (competition, 900 × 1200 mm):** [LUMI_Poster_900x1200.pdf](docs/LUMI_Poster_900x1200.pdf) · **Selection-round design (A0):** [LUMI_Poster_A0_selection_round.pdf](docs/LUMI_Poster_A0_selection_round.pdf)
 
 <p align="center"><img src="assets/poster_preview.png" width="60%" alt="LUMI poster preview"></p>
 
