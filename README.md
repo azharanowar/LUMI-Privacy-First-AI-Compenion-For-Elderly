@@ -11,6 +11,7 @@ DEU Global Learning Showcase 2026 · *My Favorite Course, My Learning, My Growth
 **Beyond the Syllabus:** From Curiosity to a Journey of Learning, and Growth to Change the World Meaningfully
 
 [![Live circuit simulation](https://img.shields.io/badge/▶%20Try%20the%20live%20circuit-Cirkit%20Designer-23573A?style=for-the-badge)](https://app.cirkitdesigner.com/project/5982eb75-69e9-4654-a371-f9c19e68cb41)
+[![Poster PDF](https://img.shields.io/badge/Poster-original-C25400?style=for-the-badge)](docs/LUMI_Poster_A0.pdf)
 [![Poster PDF](https://img.shields.io/badge/Poster-900×1200%20mm%20PDF-C25400?style=for-the-badge)](docs/LUMI_Poster_900x1200.pdf)
 
 </div>
